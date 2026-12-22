@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Карта кафе «Ложка и кот»</title>
+</head>
+
+<body style="margin: 0; background-color: #fff5f7;">
+
+    <h1 align="center">Карта кафе «Ложка и кот»</h1>
+
+    <p align="center">
+        Нажми на область картинки: «Меню», «Ссылки» или «Контакты».
+    </p>
+
+    <img
+        id="cafeMapImage"
+        src="map.jpg"
+        alt="Карта сайта кафе"
+        usemap="#cafeMap"
+        style="width: 100%; height: auto; display: block;"
+    >
+
+    <map name="cafeMap">
+        <area
+            shape="rect"
+            coords="10,10,180,210"
+            href="first.html#menu"
+            alt="Меню кафе"
+        >
+
+        <area
+            shape="circle"
+            coords="300,110,90"
+            href="links.html"
+            alt="Мои ссылки"
+        >
+
+        <area
+            shape="poly"
+            coords="420,10,590,40,560,210,420,190"
+            href="first.html#kontakty"
+            alt="Контакты кафе"
+        >
+    </map>
+
+    <p align="center">
+        <a href="first.html">На главную страницу</a>
+    </p>
+
+    <script>
+        const image = document.getElementById("cafeMapImage");
+        const areas = document.querySelectorAll('map[name="cafeMap"] area');
+
+        const originalCoords = Array.from(areas, area =>
+            area.coords.split(",").map(Number)
+        );
+
+        function resizeMapAreas() {
+            const scaleX = image.clientWidth / 600;
+            const scaleY = image.clientHeight / 220;
+
+            areas.forEach((area, index) => {
+                const scaledCoords = originalCoords[index].map((value, i) =>
+                    Math.round(value * (i % 2 === 0 ? scaleX : scaleY))
+                );
+
+                area.coords = scaledCoords.join(",");
+            });
+        }
+
+        image.addEventListener("load", resizeMapAreas);
+        window.addEventListener("resize", resizeMapAreas);
+
+        if (image.complete) {
+            resizeMapAreas();
+        }
+    </script>
+
+</body>
+</html>
